@@ -633,8 +633,8 @@ function checkAccessLevelDiscord($userId, $guilds) {
     foreach ($guildRoles['guildIDS'] as $guild => $guildRoles) {
         $isMember = (is_array($guilds) && in_array($guild , array_column($guilds, 'id')));
         if ($isMember) {
-            $getMemberDetails = $discord->guild->getGuildMember(['guild.id' => $guild, 'user.id' => intval($userId)]);
-            foreach ($getMemberDetails->roles as $role) {
+            $getMemberDetails = $discord->guilds->getGuildMember(['guild_id' => $guild, 'user_id' => $userId]);
+            foreach (($getMemberDetails['roles'] ?? []) as $role) {
                 if (array_key_exists($role, $guildRoles)) {
                     if ($accessRole < strval($guildRoles[$role])) {
                         $accessRole = strval($guildRoles[$role]);
