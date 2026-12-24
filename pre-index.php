@@ -81,12 +81,12 @@ $encounterId = ! empty($_GET['encId']) ? $_GET['encId'] : null;
 $stopId = ! empty($_GET['stopId']) ? $_GET['stopId'] : null;
 $gymId = ! empty($_GET['gymId']) ? $_GET['gymId'] : null;
 if (!empty($_GET['lang'])) {
-    setcookie("LocaleCookie", $_GET['lang'], time() + 60 * 60 * 24 * 31);
+    if (validLocale($_GET['lang'], null) !== null) {
+        setcookie("LocaleCookie", $_GET['lang'], time() + 60 * 60 * 24 * 31);
+    }
     header("Location: .");
 }
-if (!empty($_COOKIE["LocaleCookie"])) {
-    $locale = $_COOKIE["LocaleCookie"];
-}
+$locale = validLocale($_COOKIE["LocaleCookie"] ?? null, validLocale($locale));
 if (! empty($_GET['lat']) && ! empty($_GET['lon'])) {
     $startingLat = $_GET['lat'];
     $startingLng = $_GET['lon'];

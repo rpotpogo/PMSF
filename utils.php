@@ -3,10 +3,24 @@
 $localeData = null;
 $checkIndexCache = array();
 
+/**
+ * Return $requested if it is a locale PMSF ships ("en" or a built static/dist/locales file),
+ * otherwise $fallback. The locale is used in file paths and written into pages, so nothing
+ * else may get through.
+ */
+function validLocale($requested, $fallback = 'en')
+{
+    if (is_string($requested) && preg_match('/^[a-z]{2}(_[a-z]{2})?$/', $requested)
+        && ($requested === 'en' || file_exists(__DIR__ . '/static/dist/locales/' . $requested . '.min.json'))) {
+        return $requested;
+    }
+    return $fallback;
+}
+
 function i8ln($word)
 {
     global $locale;
-    $locale = !empty($_COOKIE["LocaleCookie"]) ? $_COOKIE["LocaleCookie"] : $locale;
+    $locale = validLocale($_COOKIE["LocaleCookie"] ?? null, validLocale($locale));
     if ($locale == "en") {
         return $word;
     }
